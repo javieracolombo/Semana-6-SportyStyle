@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportyStyle - Tienda Deportiva</title>
+
+  <!-- Auth0 SDK -->
+  <script src="https://cdn.auth0.com/js/auth0-spa-js/2.0/auth0-spa-js.production.js"></script>
+
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- BARRA DE NAVEGACIÓN -->
+  <nav class="navbar">
+    <div class="nav-logo">SPORTY<span>STYLE</span></div>
+
+    <div class="nav-right">
+      <!-- Botón de login / info del usuario -->
+      <div id="auth-section">
+        <button id="btn-login" class="btn-login" onclick="login()">Iniciar sesión</button>
+        <div id="user-info" class="user-info hidden">
+          <span id="user-name"></span>
+          <button class="btn-logout" onclick="logout()">Cerrar sesión</button>
+        </div>
+      </div>
+
+      <!-- Carrito -->
+      <button class="cart-btn" onclick="toggleCart()">
+        🛒 Carrito (<span id="cart-count">0</span>)
+      </button>
+    </div>
+  </nav>
+
+  <!-- BANNER DE BIENVENIDA (visible solo al iniciar sesión) -->
+  <div id="welcome-banner" class="welcome-banner hidden">
+    👋 ¡Bienvenido/a, <strong id="welcome-name"></strong>! Tu sesión está activa.
+  </div>
+
+  <!-- SECCIÓN HERO -->
+  <header class="hero">
+    <h1>Bienvenido a SportyStyle</h1>
+    <p>Ropa deportiva de calidad para tu entrenamiento</p>
+    <a href="#productos" class="btn-hero">Ver productos</a>
+  </header>
+
+  <!-- SECCIÓN DE PRODUCTOS -->
+  <main id="productos" class="products-section">
+
+    <div class="section-header">
+      <h2>Nuestros Productos</h2>
+      <p>Selecciona los productos que deseas agregar al carrito</p>
+    </div>
+
+    <!-- Categoría 1: Camisetas -->
+    <div class="category-block">
+      <h3 class="category-title">Camisetas Deportivas</h3>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">👕</span>
+          </div>
+          <div class="product-info">
+            <h4>Camiseta Pro Fit</h4>
+            <p>Tejido transpirable, ideal para entrenamientos de alta intensidad. Corte ajustado.</p>
+            <div class="product-footer">
+              <span class="price">$14.990</span>
+              <button class="btn-cart" onclick="addToCart('cam1', 'Camiseta Pro Fit', 14990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">👕</span>
+          </div>
+          <div class="product-info">
+            <h4>Camiseta AeroMove</h4>
+            <p>Tecnología de secado rápido, ventilación en la espalda. Disponible en varios colores.</p>
+            <div class="product-footer">
+              <span class="price">$12.490</span>
+              <button class="btn-cart" onclick="addToCart('cam2', 'Camiseta AeroMove', 12490)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">👕</span>
+          </div>
+          <div class="product-info">
+            <h4>Camiseta Urban Run</h4>
+            <p>Diseño urbano con detalles reflectantes para running nocturno. Tela ultraligera.</p>
+            <div class="product-footer">
+              <span class="price">$16.990</span>
+              <button class="btn-cart" onclick="addToCart('cam3', 'Camiseta Urban Run', 16990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Categoría 2: Pantalones -->
+    <div class="category-block">
+      <h3 class="category-title">Pantalones Deportivos</h3>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">👖</span>
+          </div>
+          <div class="product-info">
+            <h4>Jogger FlexCore</h4>
+            <p>Cinturilla elástica con cordón, bolsillos con cremallera y tela flexible.</p>
+            <div class="product-footer">
+              <span class="price">$22.990</span>
+              <button class="btn-cart" onclick="addToCart('pan1', 'Jogger FlexCore', 22990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">🩳</span>
+          </div>
+          <div class="product-info">
+            <h4>Short Sprint Pro</h4>
+            <p>Short de compresión con forro interior. Diseño aerodinámico para atletismo y gym.</p>
+            <div class="product-footer">
+              <span class="price">$18.490</span>
+              <button class="btn-cart" onclick="addToCart('pan2', 'Short Sprint Pro', 18490)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">👖</span>
+          </div>
+          <div class="product-info">
+            <h4>Legging ThermoWarm</h4>
+            <p>Tejido térmico para deportes al aire libre. Compresión graduada y tiro alto.</p>
+            <div class="product-footer">
+              <span class="price">$24.990</span>
+              <button class="btn-cart" onclick="addToCart('pan3', 'Legging ThermoWarm', 24990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Categoría 3: Accesorios -->
+    <div class="category-block">
+      <h3 class="category-title">Accesorios de Deporte</h3>
+      <div class="products-grid">
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">🧢</span>
+          </div>
+          <div class="product-info">
+            <h4>Gorra Performance</h4>
+            <p>Protección UV50+, banda sudadera interior y ajuste con velcro. Muy cómoda.</p>
+            <div class="product-footer">
+              <span class="price">$9.990</span>
+              <button class="btn-cart" onclick="addToCart('acc1', 'Gorra Performance', 9990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">🥊</span>
+          </div>
+          <div class="product-info">
+            <h4>Guantes Grip Pro</h4>
+            <p>Agarre antideslizante, acolchado palmar. Ideal para pesas y entrenamiento.</p>
+            <div class="product-footer">
+              <span class="price">$11.490</span>
+              <button class="btn-cart" onclick="addToCart('acc2', 'Guantes Grip Pro', 11490)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="product-card">
+          <div class="product-img">
+            <span class="product-emoji">🎒</span>
+          </div>
+          <div class="product-info">
+            <h4>Mochila Sprint 20L</h4>
+            <p>Resistente al agua, compartimento para zapatos y porta-botella lateral.</p>
+            <div class="product-footer">
+              <span class="price">$29.990</span>
+              <button class="btn-cart" onclick="addToCart('acc3', 'Mochila Sprint 20L', 29990)">Agregar al carrito</button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </main>
+
+  <!-- PANEL DEL CARRITO -->
+  <div id="cart-overlay" class="cart-overlay hidden" onclick="toggleCart()"></div>
+  <aside id="cart-panel" class="cart-panel hidden">
+    <div class="cart-header">
+      <h3>🛒 Tu Carrito</h3>
+      <button onclick="toggleCart()" class="cart-close">✕</button>
+    </div>
+    <div id="cart-items" class="cart-items">
+      <p class="cart-empty">Tu carrito está vacío</p>
+    </div>
+    <div id="cart-footer" class="cart-footer hidden">
+      <div class="cart-total">
+        Total: <strong id="cart-total">$0</strong>
+      </div>
+      <button class="btn-checkout" onclick="goToCheckout()">Proceder al pago</button>
+    </div>
+  </aside>
+
+  <!-- MODAL FORMULARIO DE PAGO -->
+  <div id="checkout-overlay" class="checkout-overlay hidden">
+    <div class="checkout-modal">
+      <button class="checkout-close" onclick="closeCheckout()">✕</button>
+      <h2>Datos de envío</h2>
+      <p class="checkout-sub">Completa los datos para finalizar tu compra</p>
+
+      <div class="checkout-form">
+        <div class="form-group">
+          <label>Nombre completo *</label>
+          <input type="text" id="f-nombre" placeholder="Ej: Juan Pérez" />
+          <span class="field-error" id="err-nombre"></span>
+        </div>
+        <div class="form-group">
+          <label>Dirección de envío *</label>
+          <input type="text" id="f-direccion" placeholder="Ej: Av. Libertad 1234, Viña del Mar" />
+          <span class="field-error" id="err-direccion"></span>
+        </div>
+        <div class="form-group">
+          <label>Correo electrónico *</label>
+          <input type="email" id="f-email" placeholder="Ej: juan@gmail.com" />
+          <span class="field-error" id="err-email"></span>
+        </div>
+        <div class="form-group">
+          <label>Teléfono *</label>
+          <input type="tel" id="f-telefono" placeholder="Ej: 912345678" />
+          <span class="field-error" id="err-telefono"></span>
+        </div>
+
+        <div class="order-summary">
+          <h4>Resumen del pedido</h4>
+          <div id="summary-items"></div>
+          <div class="summary-total">
+            Total: <strong id="summary-total"></strong>
+          </div>
+        </div>
+
+        <button class="btn-pay" onclick="submitOrder()">Confirmar compra</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL CONFIRMACIÓN DE COMPRA -->
+  <div id="confirm-overlay" class="confirm-overlay hidden">
+    <div class="confirm-modal">
+      <div class="confirm-icon">✅</div>
+      <h2>¡Gracias por tu compra!</h2>
+      <p id="confirm-name"></p>
+      <div id="confirm-details" class="confirm-details"></div>
+      <button class="btn-confirm-close" onclick="closeConfirm()">Volver a la tienda</button>
+    </div>
+  </div>
+
+  <!-- Notificación toast -->
+  <div id="toast" class="toast hidden"></div>
+
+  <footer class="footer">
+    <p>© 2025 SportyStyle - Todos los derechos reservados</p>
+  </footer>
+
+  <script src="js/auth.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/checkout.js"></script>
+</body>
+</html>
